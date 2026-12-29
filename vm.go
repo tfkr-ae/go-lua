@@ -603,6 +603,7 @@ func init() {
 			} else {
 				clear(e.frame[b:])
 			}
+			e.l.top = e.callInfo.top // restore top
 			if e.hooked() {
 				e.hook()
 			}
@@ -1122,6 +1123,7 @@ func (l *State) executeSwitch() {
 			} else {
 				clear(frame[b:])
 			}
+			l.top = ci.top // restore top
 		case opJump:
 			if a := i.a(); a > 0 {
 				l.close(ci.stackIndex(a - 1))
